@@ -35,3 +35,60 @@ Description of each parameter.
 - Execution Context: System
 - Intended for use in Nerdio Manager for Enterprise (NME) or MSP (NMM).
 #>
+```
+
+✅ This improves script readability and helps others understand usage quickly.
+
+---
+
+## 🛠 Nerdio Scripted Actions Setup Tips
+
+When uploading scripts to Nerdio Manager:
+
+| Setting | Recommendation |
+|:--------|:----------------|
+| Execution Context | **System** (unless user context is absolutely needed) |
+| Operating System | Windows |
+| Has Parameters | Yes/No depending on script |
+| Enable Logging | Use Write-Output for internal logging |
+
+---
+
+## 🔥 Common Patterns to Use
+
+- Use `Get-Partition`, `Resize-Partition`, and `Get-Volume` for disk management tasks.
+- Use `New-GPRegistryValue`, `Set-ItemProperty`, or `Get-ItemProperty` for registry-based tweaks.
+- Use `Test-Path` before modifying or deleting any files or folders.
+- Use `Write-Output` for all messages instead of `Write-Host`.
+- Use `ErrorAction Stop` on critical cmdlets to allow `try/catch` blocks to catch errors properly.
+
+---
+
+## 🚫 Things to Avoid
+
+- ❌ Do not use `Write-Host` — Nerdio Scripted Actions will not capture it in logs.
+- ❌ Avoid hardcoding values unless absolutely necessary.
+- ❌ Do not assume Administrator privileges — always run in System context if needed.
+- ❌ Avoid making destructive changes (like deleting files/folders) without appropriate checks and balances.
+- ❌ Avoid using Azure-specific modules unless the script is very clearly labeled and intended for Azure resources.
+
+---
+
+## ✍️ Contributing Notes
+
+- Test all scripts in a **lab environment** before contributing.
+- Match the existing **folder structure**:
+  - `tweaks/`
+  - `applications/`
+  - `optimise/`
+  - `azure-runbooks/`
+- Add a corresponding `INSTRUCTIONS.md` file if the script is complex or needs special usage notes.
+- Update the category `README.md` to list your script under "Available Scripts" after adding it.
+- Write clean commit messages, for example:
+  ```
+  Add: Enable Entra Authentication for RDP script
+  Docs: Add Instructions.md for Extend Disk Partition
+  Fix: Correct parameter handling in Extend Disk Partition script
+  ```
+
+---
